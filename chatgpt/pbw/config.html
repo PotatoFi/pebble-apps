@@ -58,6 +58,7 @@ details { margin:16px 0; } summary { cursor:pointer; color:var(--muted); min-hei
 </div>
 <section id="device" hidden>
 <p>Enter this code in your browser, then return here.</p>
+<p>On another computer, go to <strong><code id="deviceUrl"></code></strong></p>
 <input id="deviceCode" readonly aria-label="Sign-in code">
 <button id="deviceOpen" class="primary">Copy code and open browser</button>
 <button id="deviceCancel" class="quiet">Cancel</button>
@@ -243,6 +244,7 @@ function showDevice(next) {
   device = next;
   if (wake) wake();
   $('deviceCode').value = next ? next.code : '';
+  $('deviceUrl').textContent = next ? next.url.replace('https://', '') : '';
   $('device').hidden = !next;
   $('signInOptions').hidden = !!next;
   if (next) pollInFlight = pollDevice(next);
