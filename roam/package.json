@@ -1,7 +1,7 @@
 {
   "name": "roam",
   "author": "Core Devices",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "scripts": {
     "test": "node --test test/*.test.cjs"
   },
@@ -44,6 +44,24 @@
             ],
             "url": [
               "longText"
+            ]
+          },
+          "supportsMultiple": false,
+          "callerPermissions": [],
+          "suggestedRefreshIntervalSec": 60
+        },
+        {
+          "category": "notes",
+          "items": [
+            "configured"
+          ],
+          "properties": {
+            "name": [
+              "shortText"
+            ],
+            "configured": [
+              "boolean",
+              "shortText"
             ]
           },
           "supportsMultiple": false,

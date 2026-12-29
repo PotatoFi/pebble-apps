@@ -18,3 +18,4 @@ Capture plain text to today's daily note in the configured Roam graph. Use only 
 Read by Index and agents; `instanceId` values in the functions above come from these.
 
 - `notes/destination`: name, configured, location, url
+- `notes/configured`: name, configured (lets Index offer Roam as a place to save notes)
