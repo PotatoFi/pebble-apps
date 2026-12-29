@@ -4,7 +4,7 @@ var TOKEN_KEY = 'roam_graph_token';
 var NEST_UNDER_KEY = 'roam_nest_under';
 var TIMESTAMP_KEY = 'roam_prepend_timestamp';
 var DEFAULT_NEST_UNDER = '[[Pebble Captures]]';
-var DESTINATION_SOURCES = ['notes/destination'];
+var DESTINATION_SOURCES = ['notes/destination', 'notes/configured'];
 
 // Without Pebble.permissions the host fails a request to a domain the user hasn't allowed the same way as a dead network.
 var PROBES = [['append-api.roamresearch.com', 'https://append-api.roamresearch.com/']];
@@ -239,23 +239,23 @@ function destinationLabel(config) {
 }
 
 Pebble.registerSourceHandler(async function (request, respond) {
-  if (request.category !== 'notes' || request.item !== 'destination') {
+  if (request.category !== 'notes' || (request.item !== 'destination' && request.item !== 'configured')) {
     console.error('Unsupported source: ' + request.category + '/' + request.item);
     respond.error('PLUGIN_UNAVAILABLE', 'Unsupported Roam source.');
     return;
   }
   var config = await storedConfig();
+  var properties = {
+    name: shortText('Roam Research'),
+    configured: booleanReading(configured(config)),
+  };
+  if (request.item === 'destination') {
+    properties.location = textReading(destinationLabel(config));
+    properties.url = { longText: { text: graphUrl(config.graphName) } };
+  }
   respond.data({
     validUntilMs: Date.now() + 60000,
-    instances: [{
-      instanceId: 'roam',
-      properties: {
-        name: shortText('Roam Research'),
-        configured: booleanReading(configured(config)),
-        location: textReading(destinationLabel(config)),
-        url: { longText: { text: graphUrl(config.graphName) } },
-      },
-    }],
+    instances: [{ instanceId: 'roam', properties: properties }],
   });
 });
 

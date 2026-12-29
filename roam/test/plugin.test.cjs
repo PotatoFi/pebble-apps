@@ -115,3 +115,14 @@ test('a remembered host from an older version is ignored', async () => {
   await handlers.action(ACTION, r);
   assert.strictEqual(r.out.error.message, 'Roam may have received this note, but Pebble could not confirm it. Check Roam before retrying.');
 });
+
+test('Index can offer Roam as a notes destination, connected only once a graph is set up', async () => {
+  const { plugin } = require('../package.json').pebble;
+  assert.ok(plugin.actions.some((a) => a.name === 'create_note'));
+  assert.ok(plugin.sources.some((s) => s.category === 'notes' && s.items.includes('configured')));
+  for (const [stored, expected] of [[{}, false], [SIGNED_IN, true]]) {
+    const r = responder();
+    await load(stored, offline).handlers.source({ category: 'notes', item: 'configured' }, r);
+    assert.strictEqual(r.out.data.instances[0].properties.configured.boolean.value, expected);
+  }
+});
