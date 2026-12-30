@@ -41,7 +41,23 @@
         {
           "type": "raw",
           "name": "ICON_DELETED",
-          "file": "drawing/Pebble_80x80_Deleted.pdc"
+          "file": "drawing/Pebble_80x80_Deleted.pdc",
+          "targetPlatforms": [
+            "aplite",
+            "basalt",
+            "chalk",
+            "diorite",
+            "flint"
+          ]
+        },
+        {
+          "type": "raw",
+          "name": "ICON_DELETED",
+          "file": "drawing/Pebble_80x80_Deleted_large.pdc",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ]
         },
         {
           "type": "font",
