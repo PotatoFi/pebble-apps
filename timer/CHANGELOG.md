@@ -1,6 +1,6 @@
 ## 1.2.11
 
-- Match the "Set Timer" screen to the Alarms app on each watch, and show the end time under "Ends at".
+- Match the "Set Timer" screen to the Alarms app on each watch, made timer list consistent between watches, tuned dialogs to be consistent with PebbleOS system dialogs
 
 ## 1.2.9
 
